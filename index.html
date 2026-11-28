@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pepino Lab — Laboratorio Creativo · Rosario</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4F1EA;
+      --lime: #B3FF00;
+      --blue: #002FA7;
+      --ink: #000000;
+      --muted: #333333;
+      --white: #FFFFFF;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: "Courier New", Courier, monospace;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .syne {
+      font-family: "Syne", sans-serif;
+      letter-spacing: -0.03em;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* BARRA SUPERIOR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(244, 241, 234, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-logo {
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    /* 1. PORTADA GRANDE CLICKABLE */
+    .hero-cover {
+      min-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--ink);
+      background: var(--bg);
+    }
+
+    .hero-clickable {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 48px 20px;
+      text-decoration: none;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 0.25s ease;
+    }
+
+    .hero-clickable:hover {
+      background-color: var(--lime);
+    }
+
+    .hero-kicker {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--blue);
+      color: var(--white);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+
+    .hero-lockup {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-star {
+      width: 68px;
+      height: 68px;
+      transition: transform 0.35s ease;
+    }
+
+    .hero-clickable:hover .hero-star {
+      transform: rotate(45deg) scale(1.08);
+    }
+
+    .hero-title {
+      font-size: clamp(3.4rem, 12vw, 8.2rem);
+      font-weight: 800;
+      line-height: 0.92;
+      text-transform: uppercase;
+    }
+
+    .hero-tap-hint {
+      margin-top: 26px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 2px solid var(--ink);
+      background: var(--white);
+      padding: 8px 18px;
+      border-radius: 999px;
+    }
+
+    /* CINTA EN MOVIMIENTO */
+    .marquee {
+      background: var(--ink);
+      color: var(--lime);
+      padding: 10px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .marquee-track {
+      display: inline-block;
+      animation: scrollText 22s linear infinite;
+    }
+
+    @keyframes scrollText {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* SECCIONES GENERALES */
+    section {
+      padding: 72px 0;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+
+    .section-header {
+      margin-bottom: 32px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      line-height: 1.05;
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      max-width: 62ch;
+    }
+
+    /* 2. QUIÉNES SOMOS */
+    .about-box {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      padding: clamp(24px, 4vw, 42px);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    .about-text {
+      font-size: clamp(1.02rem, 2.2vw, 1.22rem);
+      color: var(--ink);
+      max-width: 64ch;
+      margin-bottom: 24px;
+    }
+
+    .about-highlight {
+      background: var(--lime);
+      padding: 2px 6px;
+      font-weight: 700;
+    }
+
+    .btn {
+      display: inline-
