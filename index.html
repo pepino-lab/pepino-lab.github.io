@@ -245,4 +245,810 @@
     }
 
     .btn {
-      display: inline-
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--lime);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-family: "Syne", sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--blue);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .btn-white {
+      background: var(--white);
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .btn-blue:hover {
+      background: var(--ink);
+      color: var(--lime);
+    }
+
+    /* 3. QUÉ HACEMOS / SERVICIOS */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .service-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .service-price {
+      background: var(--lime);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .service-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .service-details {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1.5px dashed var(--ink);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .service-card.open .service-details {
+      display: block;
+    }
+
+    .service-details ul {
+      padding-left: 18px;
+      margin: 8px 0 12px;
+    }
+
+    .service-details li {
+      margin-bottom: 5px;
+    }
+
+    /* CÓMO TRABAJAMOS (3 PASOS UX) */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 32px;
+    }
+
+    .step-card {
+      background: var(--bg);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .step-num {
+      display: inline-block;
+      background: var(--blue);
+      color: var(--white);
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    /* 4. CASOS DE PRÁCTICA */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 7px 15px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--blue);
+      color: var(--white);
+      border-color: var(--blue);
+    }
+
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .case-card {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 24px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .case-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    .case-pill {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--bg);
+      border: 1.5px solid var(--ink);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .case-open-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 780px;
+    }
+
+    .faq-item {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+
+    .faq-item summary {
+      font-family: "Syne", sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .faq-item p {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* MODAL EXPANDIDO DE CASO */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg);
+      border: 2.5px solid var(--ink);
+      border-radius: 20px;
+      max-width: 650px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 26px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      background: var(--ink);
+      color: var(--white);
+      border: none;
+      border-radius: 999px;
+      width: 36px;
+      height: 36px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-block {
+      background: var(--white);
+      border: 1.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 12px 0;
+      font-size: 0.88rem;
+    }
+
+    /* 5. CIERRE CONTACTO */
+    .closing {
+      background: var(--lime);
+      padding: 76px 0;
+      text-align: center;
+    }
+
+    .closing h2 {
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      margin-bottom: 12px;
+    }
+
+    .closing p {
+      max-width: 54ch;
+      margin: 0 auto 28px;
+      color: var(--ink);
+    }
+
+    .contact-buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .copy-feedback {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      min-height: 1.2em;
+    }
+
+    /* BOTÓN FLOTANTE DISCRETO WHATSAPP */
+    .floating-wa {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 40;
+      background: var(--ink);
+      color: var(--lime);
+      border: 2px solid var(--lime);
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-family: "Syne", sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .floating-wa.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <a href="#inicio" class="nav-logo">
+        <span style="display:inline-block;width:12px;height:12px;background:var(--blue);border-radius:50%;"></span>
+        PEPINO LAB
+      </a>
+      <nav class="nav-links">
+        <a href="#quienes-somos">Quiénes somos</a>
+        <a href="#servicios">Qué hacemos</a>
+        <a href="#casos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 1. PORTADA EN GRANDE CLICKABLE -->
+  <section id="inicio" class="hero-cover" style="padding:0;">
+    <a href="#quienes-somos" class="hero-clickable" aria-label="Entrar a Quiénes somos">
+      <span class="hero-kicker">Rosario · Laboratorio Creativo</span>
+      <div class="hero-lockup">
+        <svg class="hero-star" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M50 0L58.5 34.5L90 15L68.5 44.5L100 50L68.5 55.5L90 85L58.5 65.5L50 100L41.5 65.5L10 85L31.5 55.5L0 50L31.5 44.5L10 15L41.5 34.5L50 0Z" fill="#002FA7"/>
+        </svg>
+        <h1 class="hero-title">PEPINO<br>LAB</h1>
+      </div>
+      <span class="hero-tap-hint">Tocá para entrar ↓</span>
+    </a>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        IDENTIDAD VISUAL · PLANIFICACIÓN DE CONTENIDO · DISEÑO DE PLACAS · AUDITORÍA DE PERFIL · COMUNICACIÓN CON ALMA · ROSARIO ·
+        IDENTIDAD VISUAL · PLANIFICACIÓN DE CONTENIDO · DISEÑO DE PLACAS · AUDITORÍA DE PERFIL · COMUNICACIÓN CON ALMA · ROSARIO ·
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. QUIÉNES SOMOS -->
+  <section id="quienes-somos">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">01 / Quiénes somos</span>
+        <h2>Un laboratorio creativo con alma (y siestas largas).</h2>
+      </div>
+
+      <div class="about-box">
+        <p class="about-text">
+          Detrás de este laboratorio creativo se encuentra el galgo más dormilón del planeta,
+          <span class="about-highlight">Pepino</span>, y su humana, <strong>Carla Romina Espinosa</strong>, que lleva a cabo todas las ideas que se te ocurran.
+          Pepino Lab nace del amor hacia Pepino, la creatividad y las ganas de ayudar a gestar proyectos con alma,
+          que quieran que su comunicación sea asertiva y transmita emociones reales que traspasen la pantalla.
+        </p>
+        <a href="#servicios" class="btn">Conocé qué hacemos ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. QUÉ HACEMOS (SERVICIOS 1 A 1 + CÓMO TRABAJAMOS) -->
+  <section id="servicios">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">02 / Qué hacemos</span>
+        <h2>Servicios y packs</h2>
+        <p>Acá ves todo lo que ofrecemos y su valor. Tocá cada tarjeta para desplegar qué incluye en detalle.</p>
+      </div>
+
+      <div class="services-grid" id="servicesGrid"></div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-num">Paso 01</span>
+          <h3>Charlamos y elegimos pack</h3>
+          <p style="font-size:0.86rem; color:var(--muted); margin-top:6px;">Definimos qué necesita tu marca hoy y reservás fecha con el 50% de seña.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">Paso 02</span>
+          <h3>Brief y material</h3>
+          <p style="font-size:0.86rem; color:var(--muted); margin-top:6px;">Completás un formulario corto y compartís tus fotos o videos en Drive.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">Paso 03</span>
+          <h3>Diseño, ajustes y salida</h3>
+          <p style="font-size:0.86rem; color:var(--muted); margin-top:6px;">Armamos tu sistema o grilla, revisamos detalles y dejamos todo listo para publicar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CASOS DE PRÁCTICA (CARDS INTERACTIVAS) -->
+  <section id="casos">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">03 / Ejemplos y práctica</span>
+        <h2>Casos de práctica</h2>
+        <p>Proyectos ficticios armados para mostrar cómo pensamos y ordenamos cada marca. Tocá una card para abrir el detalle.</p>
+      </div>
+
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="perfil">Perfil y bio</button>
+        <button class="filter-btn" data-filter="identidad">Identidad y piezas</button>
+        <button class="filter-btn" data-filter="planificacion">Planificación y campaña</button>
+      </div>
+
+      <div class="cases-grid" id="casesGrid"></div>
+    </div>
+  </section>
+
+  <!-- PREGUNTAS FRECUENTES -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Dudas comunes</span>
+        <h2>Preguntas frecuentes</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>¿Qué pasa si todavía no tengo logo ni colores definidos?</summary>
+          <p>Podés arrancar por el kit de <strong>Identidad Visual</strong> o sumarlo como base antes de pasar a un pack mensual de contenido.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Cuánto demora el trabajo una vez que arranco?</summary>
+          <p>La Auditoría y el Diseño de Placas demoran 5 días hábiles; la Identidad Visual 10 días hábiles; y los packs mensuales entre 10 y 20 días hábiles una vez recibido el brief y tu material.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Los packs mensuales tienen compromiso mínimo?</summary>
+          <p>Sí, los planes mensuales tienen un compromiso mínimo de 3 meses para poder medir resultados reales y construir constancia.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL DE DETALLE DEL CASO -->
+  <div class="modal-backdrop" id="caseModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" id="closeModal" aria-label="Cerrar">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- 5. CIERRE / CONTACTO -->
+  <footer id="contacto" class="closing">
+    <div class="container">
+      <span class="section-label" style="color:var(--ink);">04 / Contacto</span>
+      <h2>Trabajemos juntos</h2>
+      <p>Si tenés un proyecto con alma y querés darle forma a su comunicación, elegí el canal que te quede más cómodo y charlamos.</p>
+
+      <div class="contact-buttons">
+        <a href="https://wa.me/5493417206214?text=Hola%20Pepino%20Lab!%20Quiero%20charlar%20sobre%20mi%20marca%20✨" target="_blank" rel="noopener" class="btn btn-white">
+          WhatsApp · Hablemos ✨️
+        </a>
+        <a href="https://www.instagram.com/pepinolab.mkt/" target="_blank" rel="noopener" class="btn btn-blue">
+          Instagram · @pepinolab.mkt
+        </a>
+        <a href="mailto:hola.pepinolab@gmail.com?subject=Consulta%20Pepino%20Lab" class="btn btn-white">
+          Mail · hola.pepinolab@gmail.com
+        </a>
+        <button type="button" id="copyMailBtn" class="btn btn-white" style="padding:12px 16px; font-size:0.82rem;">
+          Copiar mail
+        </button>
+      </div>
+      <div id="copyFeedback" class="copy-feedback" aria-live="polite"></div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/5493417206214?text=Hola%20Pepino%20Lab!%20Tengo%20una%20consulta%20✨" target="_blank" rel="noopener" id="floatingWa" class="floating-wa">
+    Hablemos ✨️
+  </a>
+
+  <script>
+    const WHATSAPP_NUMBER = "5493417206214";
+
+    const servicios = [
+      {
+        nombre: "Identidad Visual",
+        subtitulo: "Kit básico para iniciar en Instagram",
+        precio: "$125.000",
+        plazo: "10 días hábiles",
+        items: [
+          "Paleta de colores y tipografía definida",
+          "Diseño básico de logo + mini manual de uso de marca",
+          "3 plantillas editables en Canva (1 post, 1 historia y 1 a elección)",
+          "Optimización de la bio de Instagram + 1 ronda de ajustes"
+        ]
+      },
+      {
+        nombre: "Pack Básico",
+        subtitulo: "Constancia sin complicarte",
+        precio: "$150.000",
+        plazo: "Mensual",
+        items: [
+          "6 a 8 publicaciones al mes (sin diseño de placas: recibís copys e ideas)",
+          "1 Reel mensual con edición básica de hasta 30s con tu material",
+          "4 a 8 historias por mes con ideas y textos listos",
+          "Programación mensual en Meta con piezas enviadas 5 días antes"
+        ]
+      },
+      {
+        nombre: "Pack Intermedio",
+        subtitulo: "Ritmo, constancia y mayor visibilidad",
+        precio: "$280.000",
+        plazo: "Mensual",
+        items: [
+          "8 a 12 publicaciones al mes con diseño de placas incluido",
+          "Hasta 5 Reels editados de hasta 30s con tu material",
+          "Grilla fija de 3 a 4 historias semanales + copys con CTA",
+          "Guía básica para responder comentarios y mensajes"
+        ]
+      },
+      {
+        nombre: "Pack Full",
+        subtitulo: "Enfocado 100% a delegar y optimizar redes",
+        precio: "$430.000",
+        plazo: "Mensual",
+        items: [
+          "15 a 20 publicaciones al mes con diseño de placas incluido",
+          "Hasta 5 Reels editados de hasta 30s + historias de lunes a viernes",
+          "Estrategia para fechas especiales, promociones y lanzamientos",
+          "Programación en Meta, reporte mensual y guía de interacción"
+        ]
+      },
+      {
+        nombre: "Auditoría de Cuenta",
+        subtitulo: "5 cambios prioritarios en tu perfil",
+        precio: "$60.000",
+        plazo: "5 días hábiles",
+        items: [
+          "Revisión de perfil, últimas publicaciones y grilla",
+          "Informe detallado con 5 cambios prioritarios",
+          "Si contratás un plan dentro de 20 días, se descuenta del primer mes"
+        ]
+      },
+      {
+        nombre: "Diseño de Placas",
+        subtitulo: "Mínimo 3 placas por pedido",
+        precio: "$25.000 / placa",
+        plazo: "5 días hábiles",
+        items: [
+          "Diseño de placas para posts y carruseles con tu identidad visual",
+          "Incluye una ronda de ajustes",
+          "Plazo contado desde que recibimos material y referencias"
+        ]
+      }
+    ];
+
+    const casos = [
+      {
+        categoria: "perfil",
+        marca: "Casa Tinta",
+        rubro: "Taller de cerámica · Marca ficticia",
+        servicio: "Optimización de perfil",
+        packRelacionado: "Auditoría de Cuenta / Identidad Visual",
+        entregables: "Bio optimizada, ajuste de categoría, link con llamado y 4 portadas de destacadas",
+        resumen: "Ordenamos el perfil para que quien llega entienda en segundos qué hacés y cómo anotarse.",
+        antes: "Bio sin ubicación, categoría 'Emprendedor/a', link sin título y destacadas con emojis sueltos.",
+        cambios: [
+          "Bio clara explicando talleres, piezas y cómo anotarse.",
+          "Corrección de categoría y link directo con texto claro.",
+          "4 portadas nuevas con ícono propio: Clases, Piezas, Cómo llegar y Preguntas."
+        ],
+        despues: "Perfil claro y ordenado a primera vista, acompañado por carrusel de 7 placas y reel de antes y después."
+      },
+      {
+        categoria: "identidad",
+        marca: "Nube Indumentaria",
+        rubro: "Tienda de ropa · Marca ficticia",
+        servicio: "Identidad visual y diseño de placas",
+        packRelacionado: "Identidad Visual + Diseño de Placas",
+        entregables: "Paleta de color, dupla tipográfica, 3 plantillas base y guía de encuadre",
+        resumen: "Unificamos una grilla de 9 posts desparejos en un sistema visual reconocible.",
+        antes: "Tres estilos distintos mezclados en el feed y fotos de producto con fondos y luces desparejas.",
+        cambios: [
+          "Paleta definida con códigos y pareja de tipografías.",
+          "Plantillas coherentes para post, historia y destacada.",
+          "Criterio unificado de fondo, distancia y luz en fotos de producto."
+        ],
+        despues: "Feed armónico y reconocible a primera vista con mockups de aplicación."
+      },
+      {
+        categoria: "planificacion",
+        marca: "Estudio Filo",
+        rubro: "Peluquería · Marca ficticia",
+        servicio: "Planificación de contenido",
+        packRelacionado: "Pack Básico / Pack Intermedio",
+        entregables: "3 pilares de contenido, calendario mensual de 4 semanas y copys con CTA",
+        resumen: "Pasamos de subir contenido cuando se puede a un mes organizado por pilares.",
+        antes: "Semanas sin publicar, 3 posts seguidos sin orden y textos repetidos.",
+        cambios: [
+          "3 pilares: Trabajos, Equipo y Consejos de cuidado.",
+          "Grilla de 4 semanas con 3 piezas semanales + historias.",
+          "Captions renovados con llamado claro a reservar turno."
+        ],
+        despues: "Calendario mensual completo con ritmo constante y comunicación clara."
+      },
+      {
+        categoria: "identidad",
+        marca: "Café Brasa",
+        rubro: "Cafetería · Marca ficticia",
+        servicio: "Diseño de placas y campañas",
+        packRelacionado: "Diseño de Placas / Pack Intermedio",
+        entregables: "4 piezas secuenciales (teaser, encuesta, post principal y recordatorio)",
+        resumen: "Transformamos un flyer saturado de texto en una mini campaña semanal.",
+        antes: "Un solo flyer cargado con toda la info y letra chica imposible de leer en el cel.",
+        cambios: [
+          "Placa principal limpia con título, precio y llamado claro.",
+          "Secuencia semanal de lunes a viernes en historias y feed.",
+          "Un objetivo concreto por cada pieza."
+        ],
+        despues: "Campaña ordenada que genera intriga, interacción y visitas al local."
+      },
+      {
+        categoria: "perfil",
+        marca: "Estudio Trama",
+        rubro: "Estudio de arquitectura · Marca ficticia",
+        servicio: "Perfil para profesionales",
+        packRelacionado: "Auditoría de Cuenta + Diseño de Placas",
+        entregables: "Bio profesional, 3 destacadas estratégicas y carrusel explicativo",
+        resumen: "Le dimos claridad y cercanía a un perfil técnico para facilitar las primeras consultas.",
+        antes: "Bio fría con solo el título y la zona, renders sueltos y destacadas vacías.",
+        cambios: [
+          "Bio enfocada en obras y reformas en Rosario con primera charla.",
+          "3 destacadas clave: Cómo trabajamos, Preguntas frecuentes y Primera consulta.",
+          "Carrusel explicativo ('¿Cuánto demora una obra? 4 etapas') para bajar dudas."
+        ],
+        despues: "Perfil profesional cercano que responde preguntas frecuentes y convierte visitas en consultas."
+      }
+    ];
+
+    const servicesGrid = document.getElementById("servicesGrid");
+    servicios.forEach((s) => {
+      const card = document.createElement("article");
+      card.className = "service-card";
+      const waServiceUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hola Pepino Lab! Me interesa saber más sobre ${s.nombre} ✨`)}`;
+      card.innerHTML = `
+        <div>
+          <div class="service-head">
+            <h3>${s.nombre}</h3>
+            <span class="service-price">${s.precio}</span>
+          </div>
+          <p class="service-desc">${s.subtitulo}</p>
+        </div>
+        <div>
+          <button type="button" class="btn btn-white" style="padding:8px 15px; font-size:0.82rem;">
+            Ver qué incluye +
+          </button>
+          <div class="service-details">
+            <p><strong>Plazo:</strong> ${s.plazo}</p>
+            <ul>${s.items.map((item) => `<li>${item}</li>`).join("")}</ul>
+            <a href="${waServiceUrl}" target="_blank" rel="noopener" style="font-weight:700; color:var(--blue);">
+              Consultar por este servicio →
+            </a>
+          </div>
+        </div>
+      `;
+      const toggleBtn = card.querySelector("button");
+      toggleBtn.addEventListener("click", () => {
+        card.classList.toggle("open");
+        toggleBtn.textContent = card.classList.contains("open") ? "Cerrar detalle -" : "Ver qué incluye +";
+      });
+      servicesGrid.appendChild(card);
+    });
+
+    const casesGrid = document.getElementById("casesGrid");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    function renderCases(filter = "all") {
+      casesGrid.innerHTML = "";
+      const list = filter === "all" ? casos : casos.filter((c) => c.categoria === filter);
+
+      list.forEach((c) => {
+        const card = document.createElement("article");
+        card.className = "case-card";
+        card.innerHTML = `
+          <div>
+            <span class="case-pill">${c.servicio}</span>
+            <h3>${c.marca}</h3>
+            <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">${c.rubro}</p>
+            <p style="font-size:0.9rem;">${c.resumen}</p>
+          </div>
+          <span class="case-open-label">Ver entregables y detalle →</span>
+        `;
+        card.addEventListener("click", () => openModal(c));
+        casesGrid.appendChild(card);
+      });
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderCases(btn.dataset.filter);
+      });
+    });
+
+    const modal = document.getElementById("caseModal");
+    const modalContent = document.getElementById("modalContent");
+    const closeModalBtn = document.getElementById("closeModal");
+
+    function openModal(c) {
+      const waCaseUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hola Pepino Lab! Vi el caso "${c.marca}" (${c.servicio}) y me gustó esta idea ¡hablamos! ✨`)}`;
+      modalContent.innerHTML = `
+        <span class="case-pill" style="background:var(--lime);">Caso de práctica · Marca ficticia</span>
+        <h2 style="font-size:1.9rem; margin-bottom:4px;">${c.marca}</h2>
+        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:14px;">${c.rubro}</p>
+
+        <div class="modal-block">
+          <p><strong>Servicio aplicado:</strong> ${c.servicio}</p>
+          <p><strong>Pack relacionado:</strong> ${c.packRelacionado}</p>
+          <p><strong>Entregables:</strong> ${c.entregables}</p>
+        </div>
+
+        <div class="modal-block">
+          <strong>Antes:</strong>
+          <p>${c.antes}</p>
+        </div>
+
+        <div class="modal-block">
+          <strong>Qué trabajamos:</strong>
+          <ul style="padding-left:18px; margin-top:6px;">
+            ${c.cambios.map((item) => `<li>${item}</li>`).join("")}
+          </ul>
+        </div>
+
+        <div class="modal-block">
+          <strong>Después:</strong>
+          <p>${c.despues}</p>
+        </div>
+
+        <div style="margin-top:18px;">
+          <a href="${waCaseUrl}" target="_blank" rel="noopener" class="btn">
+            Si te gustó esta idea ¡hablamos! ✨️
+          </a>
+        </div>
+      `;
+      modal.classList.add("active");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeModal() {
+      modal.classList.remove("active");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    closeModalBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    const copyBtn = document.getElementById("copyMailBtn");
+    const copyFeedback = document.getElementById("copyFeedback");
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("hola.pepinolab@gmail.com");
+        copyFeedback.textContent = "¡Correo copiado al portapapeles!";
+        setTimeout(() => { copyFeedback.textContent = ""; }, 3000);
+      } catch {
+        copyFeedback.textContent = "hola.pepinolab@gmail.com";
+      }
+    });
+
+    const floatingWa = document.getElementById("floatingWa");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 360) {
+        floatingWa.classList.add("visible");
+      } else {
+        floatingWa.classList.remove("visible");
+      }
+    });
+
+    renderCases();
+  </script>
+</body>
+</html>
